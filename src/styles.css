@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   --paper: #f4efe5;
   --paper-bright: #fffaf0;
@@ -982,7 +998,7 @@ input {
   text-underline-offset: 0.25rem;
 }
 
-[data-reveal] {
+.has-motion [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -1324,4 +1340,3 @@ input {
     transform: none;
   }
 }
-

@@ -1,6 +1,4 @@
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource-variable/manrope';
-import './styles.css';
+document.documentElement.classList.add('has-motion');
 
 const forms = document.querySelectorAll('[data-signup-form]');
 
@@ -85,4 +83,3 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 } else {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
-
