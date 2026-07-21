@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4efe5"/>
+  <path d="M0 0h1200v630H0z" fill="url(#grid)" opacity=".5"/>
+  <defs>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0v34" fill="none" stroke="#121212" stroke-opacity=".08"/></pattern>
+  </defs>
+  <circle cx="1000" cy="320" r="260" fill="#2558e9"/>
+  <rect x="745" y="95" width="350" height="450" fill="#fffaf0" stroke="#121212" stroke-width="5" transform="rotate(3 920 320)"/>
+  <rect x="775" y="145" width="190" height="18" fill="#ff5a36"/>
+  <rect x="775" y="195" width="270" height="8" fill="#121212"/>
+  <rect x="775" y="230" width="220" height="8" fill="#121212"/>
+  <rect x="775" y="315" width="275" height="5" fill="#121212" opacity=".35"/>
+  <rect x="775" y="350" width="240" height="5" fill="#121212" opacity=".35"/>
+  <rect x="775" y="385" width="260" height="5" fill="#121212" opacity=".35"/>
+  <circle cx="1057" cy="120" r="55" fill="#d7ff45" stroke="#121212" stroke-width="5"/>
+  <text x="75" y="95" font-family="sans-serif" font-size="23" font-weight="800" letter-spacing="4" fill="#2558e9">KADE HINKLE / OUTBOUND NOTES</text>
+  <text x="70" y="245" font-family="Georgia,serif" font-size="92" fill="#121212">Outbound lessons</text>
+  <text x="70" y="345" font-family="Georgia,serif" font-size="92" fill="#121212">from the rep</text>
+  <text x="70" y="445" font-family="Georgia,serif" font-size="92" font-style="italic" fill="#ff5a36">running the plays.</text>
+  <text x="75" y="535" font-family="sans-serif" font-size="24" font-weight="700" fill="#635f58">LINKEDIN  ×  COLD CALLS  ×  FOLLOW-UP</text>
+</svg>
+
