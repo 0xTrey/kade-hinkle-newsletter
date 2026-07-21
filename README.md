@@ -28,19 +28,22 @@ Before the first deployment:
 
 Until the binding exists, the endpoint deliberately returns `503 Signup storage is not configured yet`; it never pretends to collect an address.
 
-## Deployment checkpoint
+## Production deployment
 
-The repository is Cloudflare-ready but deployment and domain attachment are intentionally separate actions:
+The site is deployed on Cloudflare Pages:
+
+- Primary: [https://kadehinkle.com](https://kadehinkle.com)
+- `www`: [https://www.kadehinkle.com](https://www.kadehinkle.com)
+- Pages origin: [https://kade-hinkle-newsletter.pages.dev](https://kade-hinkle-newsletter.pages.dev)
+
+Deploy the current production build with:
 
 ```bash
 npm run deploy
 ```
 
-The ambient `CLOUDFLARE_API_TOKEN` on this workstation lacks Pages permissions, so the deployment script intentionally unsets it and uses the authenticated Wrangler OAuth session.
-
-After creating the Pages project, attach `kadehinkle.com` and `www.kadehinkle.com` as custom domains. Do not infer that a successful build or Pages deployment means DNS is attached.
+The ambient `CLOUDFLARE_API_TOKEN` on this workstation lacks Pages permissions, so the deployment script intentionally unsets it and uses the authenticated Wrangler OAuth session. The production Pages project has a KV namespace bound as `SUBSCRIBERS`; keep that binding intact on future deployments.
 
 ## Research
 
 The positioning brief, identity disambiguation, claims, and source links live in [RESEARCH.md](./RESEARCH.md).
-

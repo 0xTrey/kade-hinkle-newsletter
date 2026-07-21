@@ -2,6 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kade-hinkle-newsletter",
   "pages_build_output_dir": "./dist",
-  "compatibility_date": "2026-07-21"
+  "compatibility_date": "2026-07-21",
+  "kv_namespaces": [
+    {
+      "binding": "SUBSCRIBERS",
+      "id": "ba93d6c655154048b65c172210107450"
+    }
+  ]
 }
-
