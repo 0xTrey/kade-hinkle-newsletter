@@ -27,6 +27,17 @@ export const onRequest = async ({ request, env }) => {
     return json({ error: 'Signup storage is not configured yet.' }, 503);
   }
 
+  if (!env.SIGNUP_RATE_LIMITER) {
+    return json({ error: 'Signup protection is not configured yet.' }, 503);
+  }
+
+  const ipAddress = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const { success } = await env.SIGNUP_RATE_LIMITER.limit({ key: `subscribe:${ipAddress}` });
+
+  if (!success) {
+    return json({ error: 'Too many signup attempts. Try again later.' }, 429);
+  }
+
   let payload;
 
   try {
