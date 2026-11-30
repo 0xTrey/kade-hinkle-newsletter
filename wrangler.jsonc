@@ -8,5 +8,15 @@
       "binding": "SUBSCRIBERS",
       "id": "ba93d6c655154048b65c172210107450"
     }
+  ],
+  "ratelimits": [
+    {
+      "name": "SIGNUP_RATE_LIMITER",
+      "namespace_id": "7312049",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
   ]
 }

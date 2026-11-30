@@ -18,15 +18,15 @@ npm run build
 
 ## Signup storage
 
-`functions/api/subscribe.js` expects a Cloudflare KV binding named `SUBSCRIBERS`. It normalizes and validates addresses, requires explicit consent, hashes the address for the KV key, treats duplicate signups idempotently, and includes a honeypot field.
+`functions/api/subscribe.js` requires the `SUBSCRIBERS` KV binding and the `SIGNUP_RATE_LIMITER` Rate Limiting binding. It validates addresses and consent, hashes the KV key, treats duplicates idempotently, and limits requests per IP before KV access. The endpoint returns `503` if either binding is missing.
 
-Before the first deployment:
+Before deploying this change:
 
-1. Create a Cloudflare KV namespace for subscribers.
-2. Bind it to the Pages project as `SUBSCRIBERS` in production and preview.
-3. Run the API checks before deploying.
+1. Keep the existing `SUBSCRIBERS` KV binding in production and preview.
+2. Confirm `7312049` is an account-unique Rate Limiting namespace ID. The Wrangler configuration defines `SIGNUP_RATE_LIMITER` at 5 requests per IP per 60 seconds. Wrangler 4.36 or newer is required.
+3. Run `npm run check` and verify the Rate Limiting binding in a preview deployment before production release.
 
-Until the binding exists, the endpoint deliberately returns `503 Signup storage is not configured yet`; it never pretends to collect an address.
+The limit is approximate and local to each Cloudflare location. Email verification is a separate follow-up before treating signups as confirmed subscribers.
 
 ## Production deployment
 

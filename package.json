@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "vite": "^7.0.0",
-    "wrangler": "^4.30.0"
+    "wrangler": "^4.36.0"
   }
 }
 

@@ -11,6 +11,14 @@ const createKv = () => {
   };
 };
 
+const createLimiter = ({ success = true } = {}) => ({
+  calls: [],
+  async limit(input) {
+    this.calls.push(input);
+    return { success };
+  },
+});
+
 const request = (body, method = 'POST') =>
   new Request('https://kadehinkle.com/api/subscribe', {
     method,
@@ -22,7 +30,7 @@ test('stores a normalized subscriber without exposing the email in the KV key', 
   const kv = createKv();
   const response = await onRequest({
     request: request({ email: ' Kade.Fan@Example.com ', consent: true, source: 'test' }),
-    env: { SUBSCRIBERS: kv },
+    env: { SUBSCRIBERS: kv, SIGNUP_RATE_LIMITER: createLimiter() },
   });
   const payload = await response.json();
 
@@ -39,7 +47,7 @@ test('returns success without duplicating an existing subscriber', async () => {
   const kv = createKv();
   const context = {
     request: request({ email: 'rep@example.com', consent: true }),
-    env: { SUBSCRIBERS: kv },
+    env: { SUBSCRIBERS: kv, SIGNUP_RATE_LIMITER: createLimiter() },
   };
 
   await onRequest(context);
@@ -54,11 +62,11 @@ test('rejects invalid email and missing consent', async () => {
   const kv = createKv();
   const invalidEmail = await onRequest({
     request: request({ email: 'not-an-email', consent: true }),
-    env: { SUBSCRIBERS: kv },
+    env: { SUBSCRIBERS: kv, SIGNUP_RATE_LIMITER: createLimiter() },
   });
   const missingConsent = await onRequest({
     request: request({ email: 'rep@example.com', consent: false }),
-    env: { SUBSCRIBERS: kv },
+    env: { SUBSCRIBERS: kv, SIGNUP_RATE_LIMITER: createLimiter() },
   });
 
   assert.equal(invalidEmail.status, 400);
@@ -74,5 +82,31 @@ test('fails clearly before the production KV binding is configured', async () =>
 
   assert.equal(response.status, 503);
   assert.deepEqual(await response.json(), { error: 'Signup storage is not configured yet.' });
+});
+
+test('fails closed when signup rate limiting is not configured', async () => {
+  const response = await onRequest({
+    request: request({ email: 'rep@example.com', consent: true }),
+    env: { SUBSCRIBERS: createKv() },
+  });
+
+  assert.equal(response.status, 503);
+});
+
+test('rejects requests after the per-IP rate limit', async () => {
+  const kv = createKv();
+  const limiter = createLimiter({ success: false });
+  const response = await onRequest({
+    request: new Request('https://kadehinkle.com/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7' },
+      body: JSON.stringify({ email: 'rep@example.com', consent: true }),
+    }),
+    env: { SUBSCRIBERS: kv, SIGNUP_RATE_LIMITER: limiter },
+  });
+
+  assert.equal(response.status, 429);
+  assert.equal(kv.values.size, 0);
+  assert.deepEqual(limiter.calls, [{ key: 'subscribe:203.0.113.7' }]);
 });
 
