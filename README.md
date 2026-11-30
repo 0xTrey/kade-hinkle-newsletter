@@ -23,7 +23,7 @@ npm run build
 Before deploying this change:
 
 1. Keep the existing `SUBSCRIBERS` KV binding in production and preview.
-2. Confirm `1001` is an account-unique Rate Limiting namespace ID. The Wrangler configuration defines `SIGNUP_RATE_LIMITER` at 5 requests per IP per 60 seconds. Wrangler 4.36 or newer is required.
+2. Confirm `7312049` is an account-unique Rate Limiting namespace ID. The Wrangler configuration defines `SIGNUP_RATE_LIMITER` at 5 requests per IP per 60 seconds. Wrangler 4.36 or newer is required.
 3. Run `npm run check` and verify the Rate Limiting binding in a preview deployment before production release.
 
 The limit is approximate and local to each Cloudflare location. Email verification is a separate follow-up before treating signups as confirmed subscribers.
